@@ -82,7 +82,7 @@ sources:
       our Lean proof establishes it unconditionally for every n >= 0.
   - title: "Extremal Betti numbers and persistence in flag complexes"
     authors:
-      - "Lukas Beers"
+      - "Lies Beers"
       - "Magnus Bakke Botnan"
     id: "https://arxiv.org/abs/2502.21294"
     type: paper
@@ -116,10 +116,10 @@ sources:
       graph-code sizes remain open even for triangles.
   - title: "Phase transitions of structured codes of graphs"
     authors:
-      - "Biao Bai"
-      - "Yuejian Gao"
+      - "Bo Bai"
+      - "Yu Gao"
       - "Jie Ma"
-      - "Yi Wu"
+      - "Yuze Wu"
     id: "https://arxiv.org/abs/2307.08266"
     type: paper
     location: "arXiv:2307.08266 (2023)"
