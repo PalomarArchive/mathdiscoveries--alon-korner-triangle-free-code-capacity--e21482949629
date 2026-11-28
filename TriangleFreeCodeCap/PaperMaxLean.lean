@@ -106,4 +106,22 @@ theorem paper_cor_lemma1 :
   · rw [M_K3_seven, M_Codd_seven, D_K3_eq, D_Codd_eq]; decide
   · rw [M_K3_eight, M_Codd_eight, D_K3_eq, D_Codd_eq]; decide
 
+/-- **Proposition `prop:weights` (with explicit order-7 symmetry):** The order-7-symmetric optimal
+linear triangle code `code8_c7` on 8 vertices contains `K_8`, consists exclusively of even-weight
+graphs, and has exact weight distribution `(1, 0, 7, 14, 105, 336, 847, 1476, 847, 336, 105, 14,
+7, 0, 1)` on even weights `0, 2, ..., 28`. -/
+theorem paper_weights_sym :
+    ∃ (π : Equiv.Perm (Fin 8)) (V : Submodule (ZMod 2) (Graph 8)),
+      orderOf π = 7 ∧ IsOptimalLinearTriangleCode V ∧ IsPermInvariant π V ∧
+      completeGraph 8 ∈ V ∧ (∀ G ∈ V, Even (graphWeight G)) ∧
+      weightCount V 0 = 1 ∧ weightCount V 2 = 0 ∧ weightCount V 4 = 7 ∧
+      weightCount V 6 = 14 ∧ weightCount V 8 = 105 ∧ weightCount V 10 = 336 ∧
+      weightCount V 12 = 847 ∧ weightCount V 14 = 1476 ∧ weightCount V 16 = 847 ∧
+      weightCount V 18 = 336 ∧ weightCount V 20 = 105 ∧ weightCount V 22 = 14 ∧
+      weightCount V 24 = 7 ∧ weightCount V 26 = 0 ∧ weightCount V 28 = 1 := by
+  refine ⟨perm8_c7, code8_c7, orderOf_perm8_c7, code8_c7_optimal, code8_c7_invariant,
+    completeGraph_mem_code8_c7, fun _ hG => code8_c7_all_even_weights hG, ?_⟩
+  simp only [weightCount_code8_c7]
+  decide
+
 end TriangleFreeCodeCap

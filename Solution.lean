@@ -410,13 +410,14 @@ theorem paper_symmetric_seven :
   TriangleFreeCodeCap.paper_symmetric_seven
 
 theorem paper_weights :
-    ∃ V : Submodule (ZMod 2) (Graph 8), IsOptimalLinearTriangleCode V ∧
-      (∀ G ∈ V, Even (graphWeight G)) ∧
+    ∃ (π : Equiv.Perm (Fin 8)) (V : Submodule (ZMod 2) (Graph 8)),
+      orderOf π = 7 ∧ IsOptimalLinearTriangleCode V ∧ IsPermInvariant π V ∧
+      completeGraph 8 ∈ V ∧ (∀ G ∈ V, Even (graphWeight G)) ∧
       weightCount V 0 = 1 ∧ weightCount V 2 = 0 ∧ weightCount V 4 = 7 ∧
       weightCount V 6 = 14 ∧ weightCount V 8 = 105 ∧ weightCount V 10 = 336 ∧
       weightCount V 12 = 847 ∧ weightCount V 14 = 1476 ∧ weightCount V 16 = 847 ∧
       weightCount V 18 = 336 ∧ weightCount V 20 = 105 ∧ weightCount V 22 = 14 ∧
       weightCount V 24 = 7 ∧ weightCount V 26 = 0 ∧ weightCount V 28 = 1 :=
-  TriangleFreeCodeCap.paper_weights
+  TriangleFreeCodeCap.paper_weights_sym
 
 end TriangleFreeCodeCapChallenge

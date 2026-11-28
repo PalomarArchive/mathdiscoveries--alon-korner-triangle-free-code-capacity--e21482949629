@@ -449,10 +449,12 @@ theorem paper_symmetric_seven :
   sorry
 
 /-- Companion paper Proposition 17 (`prop:weights`): exact even weight distribution of the
-order-7-symmetric optimal linear triangle code on 8 vertices. -/
+order-7-symmetric optimal linear triangle code on 8 vertices (containing `K_8` and invariant
+under an explicit order-7 permutation `π`). -/
 theorem paper_weights :
-    ∃ V : Submodule (ZMod 2) (Graph 8), IsOptimalLinearTriangleCode V ∧
-      (∀ G ∈ V, Even (graphWeight G)) ∧
+    ∃ (π : Equiv.Perm (Fin 8)) (V : Submodule (ZMod 2) (Graph 8)),
+      orderOf π = 7 ∧ IsOptimalLinearTriangleCode V ∧ IsPermInvariant π V ∧
+      completeGraph 8 ∈ V ∧ (∀ G ∈ V, Even (graphWeight G)) ∧
       weightCount V 0 = 1 ∧ weightCount V 2 = 0 ∧ weightCount V 4 = 7 ∧
       weightCount V 6 = 14 ∧ weightCount V 8 = 105 ∧ weightCount V 10 = 336 ∧
       weightCount V 12 = 847 ∧ weightCount V 14 = 1476 ∧ weightCount V 16 = 847 ∧
