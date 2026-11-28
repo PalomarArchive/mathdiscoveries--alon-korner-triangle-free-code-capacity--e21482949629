@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Triangle Codes of Graphs: Exact Values on Seven and Eight Vertices, and the Dual Problem on n Vertices"
+  description: >-
+    Unconditional Lean 4 (v4.35.0) + Mathlib formalization establishing exact
+    Alon–Gujgiczer–Körner–Milojević–Simonyi (SIDMA 2023) graph-code capacities
+    M_{K_3}(7) = M_{C_odd}(7) = 512 and M_{K_3}(8) = M_{C_odd}(8) = 4096 via
+    explicit GF(2)-linear triangle codes, the exact all-n dual capacities
+    D_{K_3}(n) = D_{C_odd}(n) = 2^{floor(n^2/4)} for every n >= 0 (via Kleitman
+    compression, Zykov symmetrization, and vertex deletion), uniqueness of
+    balanced complete bipartite subgraph spaces among extremal linear
+    triangle-free families for all n != 3 (plus exact 4-family classification
+    at n = 3), all-n symmetry no-go theorems for optimal linear triangle codes
+    (no transposition for n >= 5, no 3-cycle for n >= 6, no double
+    transposition for odd n >= 7), and two non-isomorphic order-7-symmetric
+    optimal linear triangle codes on 8 vertices. Main results in the companion
+    paper: 5 of 5 in Lean 4 (100%) · 5 of 5 abstract claims in Lean 4 (100%) ·
+    16 of 17 all numbered claims in Lean 4 (94%) · 1 by external certificate
+    (Proposition prop:seventypes, excluding a 7-cycle symmetry at n = 7 over
+    10,660 submodules in recompute.py) · 0 by written proof. All 17 compared
+    paper-level theorems (backed by 341 audited declarations across
+    TriangleFreeCodeCap.PaperMaxLean) compile with zero sorry,
+    zero native_decide, and Lean's standard axioms only. Whether M_{K_3}(n) =
+    2^{C(n,2) - floor(n^2/4)} holds for n >= 9 remains open. Companion working
+    paper and verification archives are hosted at
+    https://mathdiscoveries.org/results/alon-korner-triangle-free-code-capacity.
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C35", "94B05", "68V20"]
+
+sources:
+  - title: "Triangle Codes of Graphs: Exact Values on Seven and Eight Vertices, and the Dual Problem on n Vertices"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/alon-korner-triangle-free-code-capacity"
+    type: paper
+    location: "Companion page, Draft 2 working paper (19 pp.), verification archives, and prior-work notes at https://mathdiscoveries.org/results/alon-korner-triangle-free-code-capacity"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The companion Draft 2 paper states and proves all 17 numbered claims;
+      16 of 17 (including all 5 of 5 main results and all 5 of 5 abstract
+      claims) are formalized unconditionally in this Lean 4 package, and 1
+      supporting proposition (prop:seventypes, 7-cycle exclusion at n = 7)
+      rests on recompute.py. Generated and checked by AI research agents built
+      and directed by Tyler B. Hughes. No human mathematician has yet refereed
+      the proof.
+  - title: "Structured codes of graphs"
+    authors:
+      - "Noga Alon"
+      - "Anna Gujgiczer"
+      - "János Körner"
+      - "Aleksa Milojević"
+      - "Gábor Simonyi"
+    id: "https://arxiv.org/abs/2202.06810"
+    type: paper
+    location: "SIAM J. Discrete Math. (SIDMA) 37 (2023), 379-403; arXiv:2202.06810"
+    relationship: background
+    note: >-
+      Read in full as arXiv:2202.06810v3 (journal version numbering not
+      compared). Introduces M_F(n) and D_F(n), proves Lemma 1 and Proposition 9
+      (bipartite upper bound), establishes M_{K_3}(n) for 3 <= n <= 6 and
+      M_{C_odd}(7) = 2^9, and poses Problem 4 on equality for larger n.
+  - title: "A remark on the number of edge colorings of graphs"
+    authors:
+      - "József Balogh"
+    id: "https://doi.org/10.1016/j.ejc.2004.12.004"
+    type: paper
+    location: "European J. Combin. 27 (2006), 565-573"
+    relationship: background
+    note: >-
+      Abstract and secondary description read; full article unread [to check].
+      Implies the dual bound I(G) <= 2^{floor(n^2/4)} for sufficiently large n;
+      our Lean proof establishes it unconditionally for every n >= 0.
+  - title: "Extremal Betti numbers and persistence in flag complexes"
+    authors:
+      - "Lukas Beers"
+      - "Magnus Bakke Botnan"
+    id: "https://arxiv.org/abs/2502.21294"
+    type: paper
+    location: "arXiv:2502.21294 (2025)"
+    relationship: background
+    note: >-
+      Partially read (Sections 1, 3 through Theorem 10, parts of Section 6)
+      [to check]. Bounds the first Betti number of flag complexes on n vertices
+      by floor(n^2/4); our Lean library proves the graph-family linear dual
+      bound and n != 3 uniqueness directly via Mantel's theorem.
+  - title: "Vraagstuk XXVIII"
+    authors:
+      - "Willem Mantel"
+    id: "https://zbmath.org/2643703"
+    type: paper
+    location: "Wiskundige Opgaven 10 (1907), 60-61 (JFM 38.0270.01)"
+    relationship: background
+    note: >-
+      Historical reference unread in print [to check]. Mantel's theorem and its
+      exact balanced-bipartite equality case are proved self-contained inside
+      TriangleFreeCodeCap/LinearDual.lean.
+  - title: "Graph-codes: questions, results and methods"
+    authors:
+      - "Noga Alon"
+    id: "https://doi.org/10.1007/s11537-026-2536-1"
+    type: paper
+    location: "Japanese Journal of Mathematics (2026)"
+    relationship: background
+    note: >-
+      Author's copy, local-properties section only [to check]. Notes exact
+      graph-code sizes remain open even for triangles.
+  - title: "Phase transitions of structured codes of graphs"
+    authors:
+      - "Biao Bai"
+      - "Yuejian Gao"
+      - "Jie Ma"
+      - "Yi Wu"
+    id: "https://arxiv.org/abs/2307.08266"
+    type: paper
+    location: "arXiv:2307.08266 (2023)"
+    relationship: background
+    note: >-
+      Introduction and Section 2 only [to check]. Asymptotic results on
+      structured graph codes.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    5 of 5 main results (100%) and 16 of 17 all numbered claims (94%) of the
+    companion Draft 2 paper are unconditionally verified in pure-kernel Lean 4
+    + Mathlib (TriangleFreeCodeCap.PaperMaxLean, 341/341 declarations audited
+    with zero sorry, zero native_decide, standard axioms only). 1 supporting
+    proposition (prop:seventypes, excluding a 7-cycle symmetry at n = 7 over
+    10,660 submodules) remains certificate-only in recompute.py; 0 claims
+    remain written-only. Exact values of M_{K_3}(n) for n >= 9 stay open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents built and directed by Tyler B. Hughes."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and pure-kernel Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 16 Lean-verified claims (all 5 main results). One supporting proposition (prop:seventypes, excluding a 7-cycle symmetry at n = 7 over 10,660 submodules) stays outside Lean as a deterministic Python replay in the companion verification archive."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes (cross-family blind statement-fidelity audits and blind refereeing)"
+  notes: "All 341 declarations in TriangleFreeCodeCap.PaperMaxLean audited via VerifyDraft2.lean (zero sorry, zero native_decide, standard axioms only). All 16 paper-to-Lean statements graded exact in independent cross-family statement-fidelity audits (OpenAI on Draft 1's 10 statements; Anthropic on Draft 2's 6 additive dual statements). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "TriangleFreeCodeCapChallenge"
+  theorems:
+    - name: "paper_values"
+      informal: "Theorem 1 (thm:values): M_{K_3}(7) = M_{C_odd}(7) = 512 and M_{K_3}(8) = M_{C_odd}(8) = 4096, attained by explicit GF(2)-linear triangle codes of dimensions 9 and 12."
+    - name: "paper_dual"
+      informal: "Theorem 2 (thm:dual): For every n >= 0, D_{K_3}(n) = D_{C_odd}(n) = 2^{floor(n^2/4)}."
+    - name: "paper_lindual"
+      informal: "Theorem 3 (thm:lindual): Every linear triangle-free graph family S on n vertices has dim S <= floor(n^2/4), and for n != 3 equality holds iff S is the family of all subgraphs of a balanced complete bipartite graph."
+    - name: "paper_lindual_n3"
+      informal: "Remark 1 & Section 3.3 exact n = 3 classification: the four 2-dimensional linear triangle-free graph families on 3 vertices are the three balanced bipartite subgraph spaces and the distinct subspace evenWeightSubspace 3."
+    - name: "paper_symmetry"
+      informal: "Theorem 4 (thm:symmetry): No optimal linear triangle code on n vertices is invariant under a transposition (n >= 5), a 3-cycle (n >= 6), or a product of two disjoint transpositions (odd n >= 7)."
+    - name: "paper_two_codes"
+      informal: "Theorem 5 (thm:twocodes): Existence of an order-7 permutation pi on 8 vertices and two non-isomorphic pi-invariant optimal linear triangle codes V and W both containing K_8, with weightCount V 4 = 7 and weightCount W 4 = 0."
+    - name: "paper_upper"
+      informal: "Proposition 6 (prop:upper): For all n >= 0, M_{K_3}(n) <= M_{C_odd}(n) <= 2^{C(n,2) - floor(n^2/4)}, with equality whenever an optimal linear triangle code exists."
+    - name: "paper_small"
+      informal: "Proposition 7 (prop:small): Exact values M_{K_3}(n) = M_{C_odd}(n) = 2, 4, 16, 64 for n = 3, 4, 5, 6."
+    - name: "paper_compression"
+      informal: "Lemma 8 (lem:compression): Kleitman downward compression identity D_{K_3}(n) = max_G I(G) over all graphs G on n vertices."
+    - name: "paper_zykov"
+      informal: "Lemma 9 (lem:zykov): Zykov symmetrization: for every n >= 0, some complete multipartite graph on n vertices attains max_G I(G)."
+    - name: "paper_deletion"
+      informal: "Lemma 10 (lem:deletion): Vertex deletion inequality I(G) <= (1 + sum_{Q != P_v} (2^|Q| - 1)) * I(G - v) for every complete multipartite graph G on m + 1 vertices and every vertex v."
+    - name: "paper_cor_lemma1"
+      informal: "Corollary 11 (cor:lemma1): Equivalence of Alon et al. Lemma 1 product bound M_F(n) * D_F(n) <= 2^{C(n,2)} with M_F(n) <= 2^{C(n,2) - floor(n^2/4)} for all n >= 0 (F in {K_3, C_odd}), and exact equality for 3 <= n <= 8."
+    - name: "paper_complement"
+      informal: "Lemma 12 (lem:complement): Every optimal linear triangle code V is a direct-sum complement of supportSubspace (crossEdges P) for every balanced bipartition P, and maps surjectively onto inside-edge patterns."
+    - name: "paper_orbit"
+      informal: "Lemma 13 (lem:orbit): For an H-invariant optimal linear triangle code V and H-invariant balanced bipartition P, dim(V cap Fix(H)) + orb_H(E_P) = orb_H(all pairs), and orb_H(S) <= orb_H(E_P) for every H-invariant triangle-free edge set S."
+    - name: "no_perm_with_forbidden_pow_n7"
+      informal: "Proposition 14 (prop:forbidden): No optimal linear triangle code on 7 vertices is invariant under any permutation having a transposition, 3-cycle, or double transposition power."
+    - name: "paper_symmetric_seven"
+      informal: "Proposition 15 (prop:sevensym): Optimal linear triangle codes on 7 vertices invariant under permutations of orders 3, 5, and 6."
+    - name: "paper_weights"
+      informal: "Proposition 17 (prop:weights): Exact even weight distribution of the order-7-symmetric optimal linear triangle code on 8 vertices."

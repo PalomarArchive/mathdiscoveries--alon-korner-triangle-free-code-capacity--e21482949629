@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TriangleFreeCodeCapChallenge.paper_values",
+    "TriangleFreeCodeCapChallenge.paper_dual",
+    "TriangleFreeCodeCapChallenge.paper_lindual",
+    "TriangleFreeCodeCapChallenge.paper_lindual_n3",
+    "TriangleFreeCodeCapChallenge.paper_symmetry",
+    "TriangleFreeCodeCapChallenge.paper_two_codes",
+    "TriangleFreeCodeCapChallenge.paper_upper",
+    "TriangleFreeCodeCapChallenge.paper_small",
+    "TriangleFreeCodeCapChallenge.paper_compression",
+    "TriangleFreeCodeCapChallenge.paper_zykov",
+    "TriangleFreeCodeCapChallenge.paper_deletion",
+    "TriangleFreeCodeCapChallenge.paper_cor_lemma1",
+    "TriangleFreeCodeCapChallenge.paper_complement",
+    "TriangleFreeCodeCapChallenge.paper_orbit",
+    "TriangleFreeCodeCapChallenge.no_perm_with_forbidden_pow_n7",
+    "TriangleFreeCodeCapChallenge.paper_symmetric_seven",
+    "TriangleFreeCodeCapChallenge.paper_weights"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

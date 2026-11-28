@@ -1,0 +1,9 @@
+module
+
+public import TriangleFreeCodeCap.Basic
+public import TriangleFreeCodeCap.SymmetryNoGo
+public import TriangleFreeCodeCap.Witnesses
+public import TriangleFreeCodeCap.PaperDraft1
+public import TriangleFreeCodeCap.LinearDual
+public import TriangleFreeCodeCap.DualCapacity
+public import TriangleFreeCodeCap.PaperMaxLean
